@@ -42,8 +42,10 @@ export const useInsight = (id: string) => {
 
         updateSimulation(simulation.id, { ...simulation, insight: data } as SimulationRecord)
         return data
-      } catch {
-        setError('Erro ao gerar o diagnóstico. Tente novamente.')
+      } catch (error) {
+        setError(
+          error instanceof Error ? error.message : 'Erro ao gerar o diagnóstico. Tente novamente.',
+        )
       } finally {
         isRequestPending.current = false
         setIsLoading(false)
